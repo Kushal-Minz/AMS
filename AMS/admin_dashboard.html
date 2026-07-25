@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* CSS for the dashboard */
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4895ef;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+            --text-color: #333;
+            --text-light: #7b7b7b;
+            --bg-light: #f8f9fa;
+            --bg-dark: #212529;
+            --border-color: #dee2e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background-color: var(--bg-dark);
+            color: white;
+            padding: 20px 0;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .sidebar-header h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+            flex-grow: 1;
+        }
+        
+        .menu-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .menu-item:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .menu-item.active {
+            background-color: var(--primary-color);
+        }
+        
+        .menu-item i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .content-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        /* Table Styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .data-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .data-table tr:hover {
+            background-color: rgba(0,0,0,0.02);
+        }
+        
+        /* Form Styles */
+        .form-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .form-title {
+            margin-bottom: 20px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        /* Button Styles */
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: var(--text-light);
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        /* Status Badge */
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+        
+        .status-pending {
+            background-color: #ffc107;
+            color: #000;
+        }
+        
+        .status-accepted {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .status-rejected {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .edit-btn {
+            background-color: var(--accent-color);
+            color: white;
+        }
+        
+        .delete-btn {
+            background-color: var(--warning-color);
+            color: white;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 5px;
+            width: 500px;
+            max-width: 90%;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>Admin Panel</h2>
+            <p>SVWIMT Management</p>
+        </div>
+        <div class="sidebar-menu">
+            <div class="menu-item active" data-section="faculty-section">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Faculties</span>
+            </div>
+            <div class="menu-item" data-section="application-section">
+                <i class="fas fa-file-alt"></i>
+                <span>Applications</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Faculty Section -->
+        <div id="faculty-section" class="section active">
+            <div class="content-header">
+                <h2>Faculty Management</h2>
+                <button id="add-faculty-btn" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add New Faculty
+                </button>
+            </div>
+            
+            <!-- Add/Edit Faculty Form (initially hidden) -->
+            <div id="faculty-form-container" class="form-container" style="display: none;">
+                <h3 class="form-title" id="faculty-form-title">Add New Faculty</h3>
+                <form id="faculty-form">
+                    <input type="hidden" id="faculty-id">
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="joining_date">Joining Date</label>
+                        <input type="date" id="joining_date" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience">Experience (years)</label>
+                        <input type="number" id="experience" class="form-control" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department" class="form-control" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Mechanical">Mechanical</option>
+                            <option value="Civil">Civil</option>
+                            <option value="Electrical">Electrical</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="position">Position</label>
+                        <select id="position" class="form-control" required>
+                            <option value="">Select Position</option>
+                            <option value="Professor">Professor</option>
+                            <option value="Associate Professor">Associate Professor</option>
+                            <option value="Assistant Professor">Assistant Professor</option>
+                            <option value="Lecturer">Lecturer</option>
+                            <option value="Lab Assistant">Lab Assistant</option>
+                        </select>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <button type="submit" class="btn btn-primary">Save</button>
+                        <button type="button" id="cancel-faculty-btn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Faculty Table -->
+            <table class="data-table" id="faculty-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Department</th>
+                        <th>Position</th>
+                        <th>Experience</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="faculty-table-body">
+                    <!-- Faculty data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Application Section -->
+        <div id="application-section" class="section">
+            <div class="content-header">
+                <h2>Application Management</h2>
+            </div>
+            
+            <!-- Application Table -->
+            <table class="data-table" id="application-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Course</th>
+                        <th>Academic Year</th>
+                        <th>Previous Education</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="application-table-body">
+                    <!-- Application data will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Update Status Modal -->
+    <div id="status-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Update Application Status</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Application from: <span id="applicant-name"></span></p>
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" class="form-control">
+                        <option value="pending">Pending</option>
+                        <option value="accepted">Accepted</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="update-status-btn" class="btn btn-primary">Update Status</button>
+                <button class="btn btn-secondary close-modal-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const menuItems = document.querySelectorAll('.menu-item');
+        const sections = document.querySelectorAll('.section');
+        const facultyTableBody = document.getElementById('faculty-table-body');
+        const applicationTableBody = document.getElementById('application-table-body');
+        const addFacultyBtn = document.getElementById('add-faculty-btn');
+        const facultyFormContainer = document.getElementById('faculty-form-container');
+        const facultyForm = document.getElementById('faculty-form');
+        const cancelFacultyBtn = document.getElementById('cancel-faculty-btn');
+        const statusModal = document.getElementById('status-modal');
+        const closeModalBtn = document.querySelector('.close-btn');
+        const closeModalBtnFooter = document.querySelector('.close-modal-btn');
+        const updateStatusBtn = document.getElementById('update-status-btn');
+        
+        // API Base URL
+        const API_BASE_URL = 'http://localhost:3000';
+        
+        // Current application ID for status update
+        let currentApplicationId = null;
+        
+        // Navigation
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const targetSection = item.getAttribute('data-section');
+                
+                // Update active menu item
+                menuItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Show target section, hide others
+                sections.forEach(section => {
+                    if (section.id === targetSection) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+                
+                // Load data for the active section
+                if (targetSection === 'faculty-section') {
+                    loadFaculties();
+                } else if (targetSection === 'application-section') {
+                    loadApplications();
+                }
+            });
+        });
+        
+        // ===== FACULTY MANAGEMENT =====
+        
+        // Load faculties from API
+        function loadFaculties() {
+            fetch(`${API_BASE_URL}/api/faculties`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(result => {
+                    if (result.success && result.data) {
+                        displayFaculties(result.data);
+                    } else {
+                        facultyTableBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No faculty records found</td></tr>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching faculties:', error);
+                    facultyTableBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Error loading faculty data</td></tr>';
+                });
+        }
+        
+        // Display faculties in table
+        function displayFaculties(faculties) {
+            facultyTableBody.innerHTML = '';
+            
+            faculties.forEach(faculty => {
+                const row = document.createElement('tr');
+                
+                // Format joining date
+                const joiningDate = new Date(faculty.joining_date).toLocaleDateString();
+                
+                row.innerHTML = `
+                    <td>${faculty.name}</td>
+                    <td>${faculty.email}</td>
+                    <td>${faculty.phone || '-'}</td>
+                    <td>${faculty.department}</td>
+                    <td>${faculty.position}</td>
+                    <td>${faculty.experience || '-'} years</td>
+                    <td class="action-buttons">
+                        <button class="action-btn edit-btn" data-id="${faculty.id}">Edit</button>
+                        <button class="action-btn delete-btn" data-id="${faculty.id}">Delete</button>
+                    </td>
+                `;
+                
+                facultyTableBody.appendChild(row);
+            });
+            
+            // Add event listeners to edit buttons
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const facultyId = btn.getAttribute('data-id');
+                    editFaculty(facultyId);
+                });
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const facultyId = btn.getAttribute('data-id');
+                    if (confirm('Are you sure you want to delete this faculty member?')) {
+                        deleteFaculty(facultyId);
+                    }
+                });
+            });
+        }
+        
+        // Show add faculty form
+        addFacultyBtn.addEventListener('click', () => {
+            // Reset form
+            facultyForm.reset();
+            document.getElementById('faculty-id').value = '';
+            document.getElementById('faculty-form-title').textContent = 'Add New Faculty';
+            
+            // Show form
+            facultyFormContainer.style.display = 'block';
+        });
+        
+        // Cancel add/edit faculty
+        cancelFacultyBtn.addEventListener('click', () => {
+            facultyFormContainer.style.display = 'none';
+        });
+        
+        // Edit faculty
+        function editFaculty(id) {
+            fetch(`${API_BASE_URL}/api/faculties/${id}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(result => {
+                    if (result.success && result.data) {
+                        const faculty = result.data;
+                        
+                        // Fill form with faculty data
+                        document.getElementById('faculty-id').value = faculty.id;
+                        document.getElementById('name').value = faculty.name;
+                        document.getElementById('email').value = faculty.email;
+                        document.getElementById('phone').value = faculty.phone || '';
+                        
+                        // Format joining date for input (YYYY-MM-DD)
+                        const joiningDate = new Date(faculty.joining_date);
+                        const formattedDate = joiningDate.toISOString().split('T')[0];
+                        document.getElementById('joining_date').value = formattedDate;
+                        
+                        document.getElementById('experience').value = faculty.experience || '';
+                        document.getElementById('department').value = faculty.department;
+                        document.getElementById('position').value = faculty.position;
+                        
+                        // Update form title and show form
+                        document.getElementById('faculty-form-title').textContent = 'Edit Faculty';
+                        facultyFormContainer.style.display = 'block';
+                    } else {
+                        alert('Faculty not found');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching faculty details:', error);
+                    alert('Error loading faculty details');
+                });
+        }
+        
+        // Handle faculty form submission (add or update)
+        facultyForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const facultyId = document.getElementById('faculty-id').value;
+            const isEdit = facultyId !== '';
+            
+            const facultyData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                joining_date: document.getElementById('joining_date').value,
+                experience: document.getElementById('experience').value,
+                department: document.getElementById('department').value,
+                position: document.getElementById('position').value
+            };
+            
+            const url = isEdit 
+                ? `${API_BASE_URL}/api/faculties/${facultyId}` 
+                : `${API_BASE_URL}/api/faculties`;
+            
+            const method = isEdit ? 'PUT' : 'POST';
+            
+            fetch(url, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(facultyData)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(result => {
+                if (result.success) {
+                    alert(isEdit ? 'Faculty updated successfully' : 'Faculty added successfully');
+                    facultyFormContainer.style.display = 'none';
+                    loadFaculties();
+                } else {
+                    alert(result.message || 'Error processing request');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error processing request');
+            });
+        });
+        
+        // Delete faculty (Note: API endpoint for delete may not exist)
+        function deleteFaculty(id) {
+            // This assumes a DELETE endpoint exists at /api/faculties/:id
+            // If not, you'll need to create this endpoint in your backend
+
+           
+            fetch(`${API_BASE_URL}/api/faculties/${id}`, {
+                method: 'DELETE'
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(result => {
+                if (result.success) {
+                    alert('Faculty deleted successfully');
+                    loadFaculties();
+                } else {
+                    alert(result.message || 'Error deleting faculty');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error deleting faculty');
+            });
+            
+        }
+        
+        // ===== APPLICATION MANAGEMENT =====
+        
+        // Load applications from API
+        function loadApplications() {
+            fetch(`${API_BASE_URL}/api/admission-forms`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(result => {
+                    if (result.success && result.data) {
+                        displayApplications(result.data);
+                    } else {
+                        applicationTableBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">No applications found</td></tr>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching applications:', error);
+                    applicationTableBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">Error loading application data</td></tr>';
+                });
+        }
+        
+        // Display applications in table
+        function displayApplications(applications) {
+            applicationTableBody.innerHTML = '';
+            
+            applications.forEach(app => {
+                const row = document.createElement('tr');
+                
+                // Status badge class
+                const statusClass = `status-${app.status.toLowerCase()}`;
+                
+                row.innerHTML = `
+                    <td>${app.applicant_name}</td>
+                    <td>${app.email}</td>
+                    <td>${app.mobile_number}</td>
+                    <td>${app.course_applied}</td>
+                    <td>${app.academic_year}</td>
+                    <td>${app.previous_education}</td>
+                    <td><span class="status-badge ${statusClass}">${app.status}</span></td>
+                    <td>
+                        <button class="btn btn-primary change-status-btn" data-id="${app.id}" data-name="${app.applicant_name}" data-status="${app.status}">
+                            Change Status
+                        </button>
+                    </td>
+                `;
+                
+                applicationTableBody.appendChild(row);
+            });
+            
+            // Add event listeners to status change buttons
+            document.querySelectorAll('.change-status-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const applicationId = btn.getAttribute('data-id');
+                    const applicantName = btn.getAttribute('data-name');
+                    const currentStatus = btn.getAttribute('data-status');
+                    
+                    // Set current application ID for use in status update
+                    currentApplicationId = applicationId;
+                    
+                    // Set applicant name in modal
+                    document.getElementById('applicant-name').textContent = applicantName;
+                    
+                    // Set current status in select dropdown
+                    document.getElementById('status').value = currentStatus.toLowerCase();
+                    
+                    // Show modal
+                    statusModal.classList.add('active');
+                });
+            });
+        }
+        
+        // Close modal events
+        closeModalBtn.addEventListener('click', () => {
+            statusModal.classList.remove('active');
+        });
+        
+        closeModalBtnFooter.addEventListener('click', () => {
+            statusModal.classList.remove('active');
+        });
+        
+        // Close modal when clicking outside
+        statusModal.addEventListener('click', (e) => {
+            if (e.target === statusModal) {
+                statusModal.classList.remove('active');
+            }
+        });
+        
+        // Update application status
+        updateStatusBtn.addEventListener('click', () => {
+            if (!currentApplicationId) return;
+            
+            const newStatus = document.getElementById('status').value;
+            
+            fetch(`${API_BASE_URL}/api/admission-forms/${currentApplicationId}/status`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status: newStatus })
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(result => {
+                if (result.success) {
+                    alert('Application status updated successfully');
+                    statusModal.classList.remove('active');
+                    loadApplications();
+                } else {
+                    alert(result.message || 'Error updating status');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error updating application status');
+            });
+        });
+        
+        // Load faculties on initial page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFaculties();
+        });
+    </script>
+</body>
+</html>

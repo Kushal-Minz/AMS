@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty page3</title>
+    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <section class="sub-header">
+        <nav>
+            <a href="INDEX.html"><img src="IMAGES/Logo.jpg" alt="SVWIMT College Logo"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa-solid fa-xmark" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="INDEX.html">Home</a></li>
+                    <li><a href="Course.html">Course</a></li>
+                    <li><a href="Faculty.html">Faculty</a></li>
+                    <li><a href="Gallery.html">Gallery</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="admin_login.html">Admin</a></li>
+                </ul>
+            </div>
+            <i class="fa-solid fa-bars" onclick="showMenu()"></i>
+        </nav> <br><br><br> <br><br><br>
+        <h1>Our College Faculty</h1>
+    </section>
+
+    <!--------------------Faculty---------------------------->
+    <section class="Facilities">
+        <h1>College Faculty</h1>
+        <p>College faculty members play a crucial role in higher education institutions,<br> contributing to the
+            academic,
+            social, and professional development of students.</p>
+
+        <div class="faculty-container">
+            <div class="faculty-grid" id="facultyGrid">
+                <!-- Faculty members will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!------------------Footer------------------------>
+    <section class="Footer">
+        <h4>About Us</h4>
+        <p>SVWIMT believes in providing a flexible environment for the holistic development of students enabling <br>
+            them to emerge as responsible, creative, talented, happy, healthy & wealthy human beings.</p>
+        <div class="icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-whatsapp"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-linkedin"></i>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const facultyContainer = document.querySelector('.faculty-container');
+            
+            // Fetch faculty data from the API
+            fetch('http://localhost:3000/api/faculties')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(result => {
+                    if (result.success && result.data && result.data.length > 0) {
+                        displayFaculties(result.data, facultyContainer);
+                    } else {
+                        facultyContainer.innerHTML = '<p>No faculty members found.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching faculty data:', error);
+                    facultyContainer.innerHTML = '<p>Failed to load faculty data. Please try again later.</p>';
+                });
+        });
+        
+        function displayFaculties(faculties, container) {
+            // Clear any existing content
+            container.innerHTML = '';
+            
+            // Create faculty cards
+            faculties.forEach(faculty => {
+                const facultyCard = document.createElement('div');
+                facultyCard.className = 'faculty-card';
+                
+                // Format joining date for display
+                const joiningDate = new Date(faculty.joining_date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                
+                // Create HTML content for the faculty card
+                facultyCard.innerHTML = `
+                    <div class="faculty-header">
+                        <h3>${faculty.name}</h3>
+                        <p class="faculty-position">${faculty.position}</p>
+                    </div>
+                    <div class="faculty-details">
+                        <p><strong>Department:</strong> ${faculty.department}</p>
+                        <p><strong>Email:</strong> ${faculty.email}</p>
+                        <p><strong>Phone:</strong> ${faculty.phone || 'N/A'}</p>
+                        <p><strong>Joined:</strong> ${joiningDate}</p>
+                        <p><strong>Experience:</strong> ${faculty.experience} years</p>
+                    </div>
+                `;
+                
+                // Add the faculty card to the container
+                container.appendChild(facultyCard);
+            });
+        }
+        </script>
+
+<style>
+    .faculty-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        margin-top: 20px;
+    }
+    
+    .faculty-card {
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 15px;
+        width: 300px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        background-color: white;
+    }
+    
+    .faculty-header {
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .faculty-header h3 {
+        margin: 0 0 5px 0;
+        color: #333;
+    }
+    
+    .faculty-position {
+        color: #666;
+        font-style: italic;
+        margin: 0;
+    }
+    
+    .faculty-details p {
+        margin: 5px 0;
+        font-size: 14px;
+    }
+    </style>
+</body>
+
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course page</title>
+    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="script.js" defer></script>
+    <style>
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .course-info {
+            padding: 1.5rem;
+        }
+
+        .course-title {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .course-details {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .course-fee {
+            color: #2ecc71;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .course-seats {
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+
+        .apply-btn {
+            display: inline-block;
+            background: #2ecc71;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .apply-btn:hover {
+            background: #27ae60;
+        }
+
+        .Facilities-col img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="sub-header">
+        <nav>
+            <a href="INDEX.html"><img src="IMAGES/Logo.jpg" alt="SVWIMT College Logo"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa-solid fa-xmark" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="INDEX.html">Home</a></li>
+                    <li><a href="Course.html">Course</a></li>
+                    <li><a href="Faculty.html">Faculty</a></li>
+                    <li><a href="Gallery.html">Gallery</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="admin_login.html">Admin</a></li>
+                </ul>
+            </div>
+            <i class="fa-solid fa-bars" onclick="showMenu()"></i>
+        </nav> <br><br><br> <br><br><br>
+        <h1>Our Courses</h1>
+    </section>
+
+    <section class="course">
+        <h1>Courses We Offer</h1>
+        <p>Our college offers undergraduate and postgraduate programs with a variety of courses. <br>
+            Each program is designed to equip students with the necessary skills and knowledge for their respective
+            fields.</p>
+
+        <div class="course-grid" id="courseGrid">
+            <!-- Course cards will be dynamically added here -->
+        </div>
+    </section>
+
+    <!--------------------------Facilities---------------------------------->
+    <section class="Facilities">
+        <h1>Facilities</h1>
+        <p>Colleges and universities typically offer a variety of facilities to support the academic,<br>
+            social, and personal development of their students.</p>
+
+        <div class="row">
+            <div class="Facilities-col">
+                <img src="IMAGES/facility-library.jpg" alt="College Library">
+                <h3>Library</h3>
+                <p>Since Library is an integral part of an Institute as well as a learning centre,
+                    the management has set up the library with a wide range of Text Books, Reference Books,
+                    National & International Journals, Magazines, Periodicals, and News Papers to fulfil the needs of
+                    the students.</p>
+            </div>
+
+            <div class="Facilities-col">
+                <img src="IMAGES/facility-seminar-hall.jpg" alt="Seminar Hall">
+                <h3>Seminar Hall</h3>
+                <p>The Institute have a spacious, and well-furnished Seminar Hall with provision of LCD, White Board and
+                    inbuilt AC arrangement. The Institute conducts Workshops and conferences regularly to provide
+                    opportunities to the students to enhance their confidence and keep abreast with latest changes.
+                    Professionals and experts are invited to sensitise the students.</p>
+            </div>
+
+            <div class="Facilities-col">
+                <img src="IMAGES/facility-athletic-club.jpg" alt="Athletic Club">
+                <h3>Annual Cultural Association & Athletic Club</h3>
+                <p>The cultural association plans & organises all cultural activities. Facilities are available for
+                    indoor and outdoor games & sports. The Athletic Club conducts Annual Athletic meet and organises
+                    games and sports events.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="Facilities-col">
+                <img src="IMAGES/facility-library.jpg" alt="Computer Lab">
+                <h3>Computer Lab</h3>
+                <p>A computer lab in is a dedicated space equipped with computers and related technology that
+                    supports students' academic and research needs. These labs are essential for various programs,
+                    providing students with the tools and resources necessary to enhance their learning experience.</p>
+            </div>
+
+            <div class="Facilities-col">
+                <img src="IMAGES/facility-wifi-campus.jpg" alt="WiFi Campus">
+                <h3>Wifi Campus</h3>
+                <p>The institute has 24 hours internet connectivity and upgraded itself as wireless campus with Wi-Fi
+                    technology.</p>
+            </div>
+        </div>
+    </section>
+
+    <!------------------Footer------------------------>
+    <section class="Footer">
+        <h4>About Us</h4>
+        <p>SVWIMT believes in providing a flexible environment for the holistic development of students enabling <br>
+            them to emerge as responsible, creative, talented, happy, healthy & wealthy human beings.</p>
+        <div class="icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-whatsapp"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-linkedin"></i>
+        </div>
+    </section>
+
+    <script>
+        var navLinks = document.getElementById("navLinks");
+
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+
+        function hideMenu() {
+            navLinks.style.right = "-200px";
+        }
+
+        // Predefined courses data
+        const courses = [
+            {
+                name: "BBA (Bachelor of Business Administration)",
+                description: "A comprehensive program focusing on business management, marketing, finance, and entrepreneurship. Develop essential skills for corporate leadership and business operations.",
+                fee: "75,000",
+                seats: "60",
+                duration: "3"
+            },
+            {
+                name: "BCA (Bachelor of Computer Applications)",
+                description: "A specialized program in computer applications, software development, and IT management. Gain practical skills in programming, database management, and web development.",
+                fee: "85,000",
+                seats: "60",
+                duration: "3"
+            },
+            {
+                name: "B.Sc (Bachelor of Science)",
+                description: "A versatile program offering specializations in various scientific disciplines. Build a strong foundation in scientific principles and research methodologies.",
+                fee: "65,000",
+                seats: "60",
+                duration: "3"
+            }
+        ];
+
+        // Display courses
+        function displayCourses() {
+            const courseGrid = document.getElementById('courseGrid');
+            courseGrid.innerHTML = '';
+
+            courses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card';
+                courseCard.innerHTML = `
+                    <div class="course-info">
+                        <h3 class="course-title">${course.name}</h3>
+                        <p class="course-details">${course.description}</p>
+                        <p class="course-fee">Course Fee: ₹${course.fee} per year</p>
+                        <p class="course-seats">Available Seats: ${course.seats}</p>
+                        <p>Duration: ${course.duration} years</p>
+                        <a href="admission_form.html" class="apply-btn">Apply Now</a>
+                    </div>
+                `;
+                courseGrid.appendChild(courseCard);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', displayCourses);
+    </script>
+
+</body>
+
+</html>

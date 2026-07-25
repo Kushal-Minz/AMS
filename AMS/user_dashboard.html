@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - College Admission System</title>
+    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <section class="sub-header">
+        <nav>
+            <a href="INDEX.html"><img src="IMAGES/Logo.jpg" alt="College Logo"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa-solid fa-xmark" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="INDEX.html">Home</a></li>
+                    <li><a href="Course.html">Course</a></li>
+                    <li><a href="Faculty.html">Faculty</a></li>
+                    <li><a href="Gallery.html">Gallery</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <i class="fa-solid fa-bars" onclick="showMenu()"></i>
+        </nav> <br><br><br><br><br><br> <br>
+        <h1>User Dashboard</h1>
+    </section>
+
+    <div class="admin-dashboard">
+        <div class="dashboard-header">
+            <h2 class="dashboard-title">Welcome, <span id="userName">User</span></h2>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <!-- User Statistics Section -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="applicationStatus">Pending</div>
+                <div class="stat-label">Application Status</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="selectedCourse">-</div>
+                <div class="stat-label">Selected Course</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="applicationProgress">0%</div>
+                <div class="stat-label">Application Progress</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="documentsStatus">0/5</div>
+                <div class="stat-label">Documents Uploaded</div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid" id="mainDashboard">
+            <div class="dashboard-card">
+                <h3 class="card-title">My Application</h3>
+                <p class="card-content">View and track your application status, update information, and check admission
+                    results.</p>
+                <a href="#" class="card-link" onclick="showApplicationDetails()">View Application</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">Document Upload</h3>
+                <p class="card-content">Upload and manage your required documents for admission.</p>
+                <a href="#" class="card-link" onclick="showDocumentUpload()">Manage Documents</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">Course Information</h3>
+                <p class="card-content">View details about your selected course and curriculum.</p>
+                <a href="#" class="card-link" onclick="showCourseInformation()">View Course</a>
+            </div>
+
+            <div class="dashboard-card">
+                <h3 class="card-title">Profile Settings</h3>
+                <p class="card-content">Update your personal information and contact details.</p>
+                <a href="#" class="card-link" onclick="showProfileSettings()">Update Profile</a>
+            </div>
+        </div>
+
+        <!-- Application Details Section -->
+        <div class="application-details" id="applicationDetailsSection">
+            <div class="section-header">
+                <button class="back-btn" onclick="showMainDashboard()">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <h3>Application Details</h3>
+            </div>
+            <div class="application-info">
+                <div class="info-group">
+                    <h4>Personal Information</h4>
+                    <p><strong>Name:</strong> <span id="applicantName"></span></p>
+                    <p><strong>Email:</strong> <span id="applicantEmail"></span></p>
+                    <p><strong>Phone:</strong> <span id="applicantPhone"></span></p>
+                </div>
+                <div class="info-group">
+                    <h4>Application Information</h4>
+                    <p><strong>Application ID:</strong> <span id="applicationId"></span></p>
+                    <p><strong>Applied Course:</strong> <span id="appliedCourse"></span></p>
+                    <p><strong>Application Date:</strong> <span id="applicationDate"></span></p>
+                    <p><strong>Current Status:</strong> <span id="currentStatus"></span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Document Upload Section -->
+        <div class="document-upload" id="documentUploadSection">
+            <div class="section-header">
+                <button class="back-btn" onclick="showMainDashboard()">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <h3>Document Upload</h3>
+            </div>
+            <div class="document-list">
+                <div class="document-item">
+                    <h4>Photo ID</h4>
+                    <label for="photoId">Upload Photo ID (Image or PDF)</label>
+                    <input type="file" id="photoId" accept="image/*,application/pdf">
+                    <button class="upload-btn">Upload</button>
+                    <span class="status">Not Uploaded</span>
+                </div>
+                <div class="document-item">
+                    <h4>Academic Transcripts</h4>
+                    <label for="transcripts">Upload Academic Transcripts (PDF only)</label>
+                    <input type="file" id="transcripts" accept="application/pdf">
+                    <button class="upload-btn">Upload</button>
+                    <span class="status">Not Uploaded</span>
+                </div>
+                <div class="document-item">
+                    <h4>Proof of Address</h4>
+                    <label for="addressProof">Upload Proof of Address (Image or PDF)</label>
+                    <input type="file" id="addressProof" accept="image/*,application/pdf">
+                    <button class="upload-btn">Upload</button>
+                    <span class="status">Not Uploaded</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Settings Section -->
+        <div class="profile-settings" id="profileSettingsSection">
+            <div class="section-header">
+                <button class="back-btn" onclick="showMainDashboard()">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </button>
+                <h3>Profile Settings</h3>
+            </div>
+            <form id="profileForm" class="profile-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name*</label>
+                    <input type="text" id="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number*</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="password">Change Password</label>
+                    <input type="password" id="password">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword">
+                </div>
+                <button type="submit" class="submit-btn">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Menu Toggle Function
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+        function hideMenu() {
+            navLinks.style.right = "-200px";
+        }
+
+        // Dashboard Navigation Functions
+        function showMainDashboard() {
+            document.getElementById("mainDashboard").style.display = "grid";
+            document.getElementById("applicationDetailsSection").style.display = "none";
+            document.getElementById("documentUploadSection").style.display = "none";
+            document.getElementById("profileSettingsSection").style.display = "none";
+        }
+
+        function showApplicationDetails() {
+            document.getElementById("mainDashboard").style.display = "none";
+            document.getElementById("applicationDetailsSection").style.display = "block";
+            // Add code to fetch and display application details
+        }
+
+        function showDocumentUpload() {
+            document.getElementById("mainDashboard").style.display = "none";
+            document.getElementById("documentUploadSection").style.display = "block";
+        }
+
+        function showProfileSettings() {
+            document.getElementById("mainDashboard").style.display = "none";
+            document.getElementById("profileSettingsSection").style.display = "block";
+        }
+
+        function logout() {
+            // Add logout logic here
+            window.location.href = "login.html";
+        }
+
+        // Add more JavaScript functions for handling form submissions and data management
+    </script>
+</body>
+
+</html>

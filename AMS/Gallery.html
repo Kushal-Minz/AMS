@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery page4</title>
+    <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <section class="sub-header">
+        <nav>
+            <a href="INDEX.html"><img src="IMAGES/Logo.jpg" alt="SVWIMT College Logo"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa-solid fa-xmark" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="INDEX.html">Home</a></li>
+                    <li><a href="Course.html">Course</a></li>
+                    <li><a href="Faculty.html">Faculty</a></li>
+                    <li><a href="Gallery.html">Gallery</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
+                    <li><a href="admin_login.html">Admin</a></li>
+                </ul>
+            </div>
+            <i class="fa-solid fa-bars" onclick="showMenu()"></i>
+        </nav> <br><br> <br>
+        <div class="login-form-container" id="loginFormContainer">
+            <form id="loginForm" class="login-form">
+                <h3>Student Login</h3>
+                <div class="form-group">
+                    <input type="email" id="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+                <p class="form-footer">Don't have an account? <a href="admission_form.html">Apply Now</a></p>
+            </form>
+        </div>
+        <h1>Our College Gallery</h1>
+    </section>
+
+    <!-----------------Gallery------------------------>
+    <section class="Facilities">
+        <h1>College Gallery</h1>
+        <p>Explore our campus through these beautiful images showcasing our facilities, events, and campus life.</p>
+
+        <div class="gallery-container">
+            <!-- Campus Views -->
+            <div class="gallery-section">
+                <h2>Campus Views</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="IMAGES/sai-valley-college.jpg" alt="Sai Valley College Campus">
+                        <div class="gallery-overlay">
+                            <h3>Main Campus View</h3>
+                            <p>Beautiful view of our main campus building</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="IMAGES/sai-valley-college-1.jpg" alt="Sai Valley College Campus">
+                        <div class="gallery-overlay">
+                            <h3>Campus Entrance</h3>
+                            <p>Grand entrance to our college campus</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Facilities -->
+            <div class="gallery-section">
+                <h2>Our Facilities</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="IMAGES/facility-library.jpg" alt="College Library">
+                        <div class="gallery-overlay">
+                            <h3>Library</h3>
+                            <p>State-of-the-art library with extensive resources</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="IMAGES/facility-seminar-hall.jpg" alt="Seminar Hall">
+                        <div class="gallery-overlay">
+                            <h3>Seminar Hall</h3>
+                            <p>Modern seminar hall for events and presentations</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="IMAGES/facility-athletic-club.jpg" alt="Athletic Club">
+                        <div class="gallery-overlay">
+                            <h3>Athletic Club</h3>
+                            <p>Sports and athletic facilities for students</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="IMAGES/facility-wifi-campus.jpg" alt="WiFi Campus">
+                        <div class="gallery-overlay">
+                            <h3>WiFi Campus</h3>
+                            <p>High-speed internet access across campus</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Faculty -->
+            <div class="gallery-section">
+                <h2>Our Faculty</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="IMAGES/suchismita-rout.jpg" alt="Suchismita Rout">
+                        <div class="gallery-overlay">
+                            <h3>Suchismita Rout</h3>
+                            <p>Faculty Member</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="IMAGES/subhendra-panda-message.jpg" alt="Subhendra Panda">
+                        <div class="gallery-overlay">
+                            <h3>Subhendra Panda</h3>
+                            <p>Faculty Member</p>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="IMAGES/reeya-mukherjee.jpg" alt="Reeya Mukherjee">
+                        <div class="gallery-overlay">
+                            <h3>Reeya Mukherjee</h3>
+                            <p>Faculty Member</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="IMAGES/manoj-kumar-pani.jpg" alt="Manoj Kumar Pani">
+                        <div class="gallery-overlay">
+                            <h3>Manoj Kumar Pani</h3>
+                            <p>Faculty Member</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <style>
+        .dynamic-gallery {
+            padding: 50px 0;
+            background: #f9f9f9;
+        }
+
+        .dynamic-gallery h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 5%;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .gallery-item-info {
+            padding: 15px;
+        }
+
+        .gallery-item-info h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .gallery-item-info p {
+            margin: 0 0 10px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .gallery-date {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .login-form-container {
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+            display: none;
+        }
+
+        .login-form {
+            width: 300px;
+        }
+
+        .login-form h3 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 10px;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .login-btn:hover {
+            background: #d32f2f;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .form-footer a {
+            color: #f44336;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .login-form-container {
+                position: static;
+                transform: none;
+                margin: 20px auto;
+                width: 90%;
+                max-width: 300px;
+            }
+        }
+
+        .no-gallery {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 2rem 5%;
+        }
+
+        .gallery-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-image:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-image img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-image:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        .gallery-overlay p {
+            margin: 0 0 0.5rem 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .gallery-category {
+            display: inline-block;
+            background: #f44336;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+        }
+
+        .gallery-date {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .gallery-section {
+            margin-bottom: 50px;
+        }
+
+        .gallery-section h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 5%;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.2rem;
+        }
+
+        .gallery-overlay p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+                padding: 0 10px;
+            }
+        }
+    </style>
+
+    <script>
+        var navLinks = document.getElementById("navLinks");
+
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+
+        function hideMenu() {
+            navLinks.style.right = "-200px";
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            loadGalleryItems();
+            setupLoginForm();
+        });
+
+        function loadGalleryItems() {
+            const galleryItems = JSON.parse(localStorage.getItem('galleryItems')) || [];
+            const galleryGrid = document.getElementById('galleryGrid');
+
+            galleryGrid.innerHTML = ''; // Clear existing items
+
+            if (galleryItems.length === 0) {
+                galleryGrid.innerHTML = '<p class="no-gallery">No gallery items found.</p>';
+                return;
+            }
+
+            // Sort items by date (newest first)
+            galleryItems.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            galleryItems.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-image';
+                galleryItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}">
+                    <div class="gallery-overlay">
+                        <h3>${item.title}</h3>
+                        <p>${item.description || ''}</p>
+                        <span class="gallery-category">${item.category}</span>
+                        <span class="gallery-date">${new Date(item.date).toLocaleDateString()}</span>
+                    </div>
+                `;
+                galleryGrid.appendChild(galleryItem);
+            });
+        }
+
+        function setupLoginForm() {
+            const loginForm = document.getElementById('loginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    // Add your login logic here
+                    alert('Login functionality to be implemented');
+                });
+            }
+        }
+
+        // Add auto-refresh functionality to keep content updated
+        setInterval(loadGalleryItems, 5000); // Refresh every 5 seconds
+    </script>
+
+    <!------------------Footer------------------------>
+    <section class="Footer">
+        <h4>About Us</h4>
+        <p>SVWIMT believes in providing a flexible environment for the holistic development of students enabling <br>
+            them to emerge as responsible, creative, talented, happy, healthy & wealthy human beings.</p>
+        <div class="icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-brands fa-whatsapp"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-linkedin"></i>
+        </div>
+    </section>
+
+</body>
+
+</html>
